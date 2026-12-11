@@ -23,6 +23,8 @@ import type { Step, Topic } from "@/lib/types";
 
 const nodeTypes = { hub: HubNode, topic: TopicNode, step: StepNode };
 const INTRO_KEY = "mapa-ia:intro";
+// Abajo se reserva espacio para que la barra flotante no tape ninguna rama.
+const MAP_PADDING = { top: "24px", bottom: "92px", x: "32px" } as const;
 
 export function MindMap({ topics }: { topics: Topic[] }) {
   return (
@@ -155,7 +157,7 @@ function Board({ topics }: { topics: Topic[] }) {
     (mode: "map" | "route") => {
       if (fitTimer.current) window.clearTimeout(fitTimer.current);
       const run = () => {
-        if (mode === "map") rf.fitView({ padding: 0.16, duration: 420, maxZoom: 1 });
+        if (mode === "map") rf.fitView({ padding: MAP_PADDING, duration: 420, maxZoom: 1 });
         else rf.setCenter(0, 300, { zoom: 0.8, duration: 420 });
       };
       fitTimer.current = window.setTimeout(() => {
@@ -222,7 +224,7 @@ function Board({ topics }: { topics: Topic[] }) {
         minZoom={0.3}
         maxZoom={1.6}
         fitView
-        fitViewOptions={{ padding: 0.16, maxZoom: 1 }}
+        fitViewOptions={{ padding: MAP_PADDING, maxZoom: 1 }}
         proOptions={{ hideAttribution: true }}
       >
         <Background variant={BackgroundVariant.Dots} gap={22} size={1.1} color="var(--color-rule)" />
