@@ -48,6 +48,8 @@ function Board({ topics }: { topics: Topic[] }) {
   const [routeId, setRouteId] = useState<string | null>(null);
   const [activeStepId, setActiveStepId] = useState<string | null>(null);
   const fitTimer = useRef<number | null>(null);
+  const activeRef = useRef<string | null>(null);
+  activeRef.current = activeStepId;
 
   /* ---------- sesión anónima + carga de progreso ---------- */
   useEffect(() => {
@@ -158,7 +160,13 @@ function Board({ topics }: { topics: Topic[] }) {
       if (fitTimer.current) window.clearTimeout(fitTimer.current);
       const run = () => {
         if (mode === "map") rf.fitView({ padding: MAP_PADDING, duration: 420, maxZoom: 1 });
-        else rf.setCenter(0, 300, { zoom: 0.8, duration: 420 });
+        else {
+          // Se sigue en vertical al paso activo sin perder de vista las ramas laterales.
+          const id = activeRef.current;
+          const y = id ? (rf.getNode(`step:${id}`)?.position.y ?? 250) + 70 : 320;
+          const w = document.querySelector(".react-flow")?.clientWidth ?? 1040;
+          rf.setCenter(0, y, { zoom: Math.max(0.55, Math.min(0.85, w / 1060)), duration: 420 });
+        }
       };
       fitTimer.current = window.setTimeout(() => {
         run();
@@ -170,20 +178,26 @@ function Board({ topics }: { topics: Topic[] }) {
 
   useEffect(() => {
     scheduleFit(routeId ? "route" : "map");
-  }, [routeId, needsIntro, booted, scheduleFit]);
+  }, [routeId, activeStepId, needsIntro, booted, scheduleFit]);
 
   const onNodeClick = useCallback(
     (_: unknown, node: Node) => {
       if (node.id.startsWith("topic:")) {
-        setActiveStepId(null);
-        setRouteId(node.id.slice("topic:".length));
+        const id = node.id.slice("topic:".length);
+        const steps = [...(topics.find((t) => t.id === id)?.steps ?? [])].sort(
+          (a, b) => a.order_index - b.order_index,
+        );
+        // En pantallas anchas se entra directo al primer paso pendiente.
+        const first = steps.find((s) => !doneIds.has(s.id)) ?? steps[0];
+        setActiveStepId(window.innerWidth >= 1024 ? (first?.id ?? null) : null);
+        setRouteId(id);
         return;
       }
       if (node.id.startsWith("step:")) {
         setActiveStepId(node.id.slice("step:".length));
       }
     },
-    [],
+    [topics, doneIds],
   );
 
   const backToMap = useCallback(() => {
@@ -197,12 +211,12 @@ function Board({ topics }: { topics: Topic[] }) {
     return topic.steps.find((s) => s.id === activeStepId) ?? null;
   }, [topic, activeStepId]);
 
-  const nextStep = useMemo(() => {
-    if (!topic || !activeStep) return null;
-    const ordered = [...topic.steps].sort((a, b) => a.order_index - b.order_index);
-    const i = ordered.findIndex((s) => s.id === activeStep.id);
-    return i >= 0 && i < ordered.length - 1 ? ordered[i + 1] : null;
-  }, [topic, activeStep]);
+  const ordered = useMemo(
+    () => [...(topic?.steps ?? [])].sort((a, b) => a.order_index - b.order_index),
+    [topic],
+  );
+  const stepIndex = activeStep ? ordered.findIndex((s) => s.id === activeStep.id) + 1 : 0;
+  const nextStep = stepIndex > 0 ? (ordered[stepIndex] ?? null) : null;
 
   const doneCount = topic
     ? topic.steps.filter((s) => doneIds.has(s.id)).length
@@ -210,7 +224,8 @@ function Board({ topics }: { topics: Topic[] }) {
   const totalCount = topic ? topic.steps.length : topics.reduce((n, t) => n + t.steps.length, 0);
 
   return (
-    <div className="relative h-dvh w-full overflow-hidden">
+    <div className="relative flex h-dvh w-full overflow-hidden">
+      <div className="relative h-full min-w-0 flex-1">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -271,7 +286,11 @@ function Board({ topics }: { topics: Topic[] }) {
         canSave={canSave}
         onBack={backToMap}
         onFit={() => scheduleFit(routeId ? "route" : "map")}
+        stepIndex={stepIndex}
+        stepTotal={ordered.length}
+        onStep={(i) => setActiveStepId(ordered[i - 1]?.id ?? null)}
       />
+      </div>
 
       {topic && activeStep && (
         <Inspector

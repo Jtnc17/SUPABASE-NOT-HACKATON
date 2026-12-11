@@ -41,7 +41,7 @@ export function Inspector({ topic, step, done, canSave, onToggleDone, onClose, o
 
   return (
     <aside
-      className="slide-in-right absolute inset-y-0 right-0 z-30 flex w-[min(92vw,452px)] flex-col border-l-2 border-ink bg-paper"
+      className="slide-in-right absolute inset-y-0 right-0 z-30 flex w-[min(92vw,452px)] flex-col border-l-2 border-ink bg-paper lg:relative lg:z-10 lg:w-[35%] lg:min-w-[400px] lg:max-w-[500px] lg:shrink-0"
       aria-label={`Detalle: ${step.title}`}
     >
       <header className="shrink-0 border-b-2 border-ink bg-cream px-5 py-4">
@@ -62,6 +62,7 @@ export function Inspector({ topic, step, done, canSave, onToggleDone, onClose, o
             esc
           </button>
         </div>
+        <p className="mt-1.5 text-[13px] leading-snug text-ink-soft">{step.summary}</p>
         <p className="mt-2 flex items-center gap-3 font-mono text-[10.5px] text-ink/60">
           <span className="flex items-center gap-1">
             <Icon name="clock" className="size-[12px]" /> {step.minutes} min
@@ -78,10 +79,9 @@ export function Inspector({ topic, step, done, canSave, onToggleDone, onClose, o
         {empty ? (
           <div className="rounded-[7px] border-[1.5px] border-dashed border-ink/45 bg-cream px-4 py-5">
             <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-clay">En preparación</p>
-            <p className="mt-2 text-[13.5px] leading-relaxed text-ink-soft">{step.summary}</p>
             <p className="mt-3 text-[12.5px] leading-relaxed text-ink-faint">
-              Esta rama ya está en el mapa para que veas hacia dónde va la ruta. El contenido paso a
-              paso se publica después de <strong className="text-ink">{topic.title.toLowerCase()}</strong>.
+              Esta rama ya está en el mapa para que veas hacia dónde va la ruta. La lección todavía
+              no está publicada. Mientras, empieza por <strong className="text-ink">Pedir con contexto</strong>.
             </p>
           </div>
         ) : (

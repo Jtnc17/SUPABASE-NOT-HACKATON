@@ -114,6 +114,7 @@ export type StepData = {
   done: boolean;
   locked: boolean;
   active: boolean;
+  dim: boolean;
 };
 
 export function StepNode({ data }: { data: StepData }) {
@@ -121,15 +122,14 @@ export function StepNode({ data }: { data: StepData }) {
     return (
       <div
         className={`w-[252px] rounded-[7px] border-[1.5px] bg-paper px-3.5 py-3 ${
-          data.active ? "border-ink shadow-print-sm" : "border-rule"
-        }`}
+          data.active ? "border-ink shadow-print-sm ring-2 ring-mark" : "border-rule"
+        } ${data.dim ? "opacity-65" : ""}`}
       >
         <H />
         <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-clay">
           <Icon name="alert" className="size-[11px]" /> Ojo con esto
         </p>
         <h4 className="mt-1.5 text-[13.5px] font-semibold leading-tight text-ink">{data.title}</h4>
-        <p className="mt-1 text-[11.5px] leading-[1.45] text-ink-faint">{data.summary}</p>
       </div>
     );
   }
@@ -145,8 +145,8 @@ export function StepNode({ data }: { data: StepData }) {
           : milestone
             ? "border-ink bg-card"
             : "border-ink/55 bg-cream",
-        data.active ? "shadow-print-lift" : "shadow-print-sm",
-        data.locked ? "opacity-55" : "",
+        data.active ? "shadow-print-lift ring-4 ring-mark" : "shadow-print-sm",
+        data.dim || (data.locked && !data.active) ? "opacity-65" : "",
       ].join(" ")}
     >
       <H />
@@ -175,7 +175,6 @@ export function StepNode({ data }: { data: StepData }) {
           )}
         </span>
       </div>
-      <p className="mt-1.5 text-[12px] leading-[1.45] text-ink-soft">{data.summary}</p>
       <div className="mt-2 flex items-center gap-2 border-t border-ink/15 pt-1.5">
         <span className="font-mono text-[10px] text-ink/55">{data.minutes} min</span>
         {data.done && (

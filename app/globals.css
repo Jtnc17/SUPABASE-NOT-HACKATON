@@ -40,12 +40,13 @@ html, body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overscroll-behavior: none;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Sombra impresa: desplazada y dura, no difusa. */
-.shadow-print     { box-shadow: 3px 3px 0 0 var(--color-ink); }
-.shadow-print-sm  { box-shadow: 2px 2px 0 0 var(--color-ink); }
-.shadow-print-lift{ box-shadow: 5px 5px 0 0 var(--color-ink); }
+.shadow-print     { box-shadow: 2px 2px 0 0 var(--color-ink); }
+.shadow-print-sm  { box-shadow: 1px 1px 0 0 var(--color-ink); }
+.shadow-print-lift{ box-shadow: 3px 3px 0 0 var(--color-ink); }
 
 /* Foco visible y consistente en todo el lienzo. */
 :where(button, a, [tabindex]):focus-visible {
@@ -117,6 +118,6 @@ html, body {
 .slide-in-right { animation: slide-in-right 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .slide-in-right { animation: none; }
+  .rise, .slide-in-right, .react-flow__edge.animated path { animation: none; }
   * { transition-duration: 1ms !important; }
 }

@@ -1,4 +1,4 @@
-import type { Edge, Node } from "@xyflow/react";
+import { MarkerType, type Edge, type Node } from "@xyflow/react";
 import type { Topic } from "@/lib/types";
 
 const HUB = { w: 262, h: 152 };
@@ -122,6 +122,7 @@ export function buildRoute(
           done: isDone,
           locked,
           active: activeId === s.id,
+          dim: activeId !== null && activeId !== s.id,
         },
         draggable: false,
       });
@@ -161,6 +162,7 @@ export function buildRoute(
         done: isDone,
         locked,
         active: activeId === s.id,
+        dim: activeId !== null && activeId !== s.id,
       },
       draggable: false,
     });
@@ -178,5 +180,16 @@ export function buildRoute(
     }
   }
 
-  return { nodes, edges };
+  // El camino hacia el paso activo se resalta y fluye; el resto se atenúa.
+  const flow = edges.map((e) => {
+    const on = activeId !== null && e.target === `step:${activeId}`;
+    return {
+      ...e,
+      animated: on,
+      markerEnd: { type: MarkerType.ArrowClosed, color: "#1B1A17", width: 14, height: 14 },
+      style: { ...e.style, strokeWidth: on ? 2.8 : 1.4, opacity: activeId && !on ? 0.4 : 1 },
+    };
+  });
+
+  return { nodes, edges: flow };
 }
