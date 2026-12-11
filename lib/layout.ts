@@ -96,7 +96,6 @@ export function buildRoute(
 
   let y = 0;
   let lastMilestone: string | null = null;
-  let milestoneNo = 0;
   let sideFlip = 0;
   let firstUndone = true;
 
@@ -108,14 +107,13 @@ export function buildRoute(
     const locked = topic.status === "soon";
 
     if (s.kind === "milestone") {
-      milestoneNo += 1;
       nodes.push({
         id,
         type: "step",
         position: { x: -MILESTONE.w / 2, y },
         data: {
           kind: "milestone",
-          order: milestoneNo,
+          order: s.order_index,
           title: s.title,
           summary: s.summary,
           minutes: s.minutes,
@@ -155,7 +153,7 @@ export function buildRoute(
       position: { x, y: sideY < 0 ? 14 : sideY },
       data: {
         kind: s.kind,
-        order: milestoneNo,
+        order: s.order_index,
         title: s.title,
         summary: s.summary,
         minutes: s.minutes,
