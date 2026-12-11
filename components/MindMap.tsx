@@ -146,19 +146,29 @@ function Board({ topics }: { topics: Topic[] }) {
     return buildMap(topics, doneIds, goal);
   }, [topic, topics, doneIds, activeStepId, goal]);
 
+  /**
+   * El mapa se encuadra completo; una ruta no: encuadrarla entera dejaría
+   * la letra ilegible. Se centra en el eje a un zoom cómodo de lectura.
+   * Se reintenta porque React Flow necesita medir los nodos primero.
+   */
   const scheduleFit = useCallback(
-    (padding: number) => {
+    (mode: "map" | "route") => {
       if (fitTimer.current) window.clearTimeout(fitTimer.current);
+      const run = () => {
+        if (mode === "map") rf.fitView({ padding: 0.16, duration: 420, maxZoom: 1 });
+        else rf.setCenter(0, 300, { zoom: 0.8, duration: 420 });
+      };
       fitTimer.current = window.setTimeout(() => {
-        rf.fitView({ padding, duration: 480 });
-      }, 60);
+        run();
+        window.setTimeout(run, 320);
+      }, 110);
     },
     [rf],
   );
 
   useEffect(() => {
-    scheduleFit(routeId ? 0.18 : 0.22);
-  }, [routeId, scheduleFit]);
+    scheduleFit(routeId ? "route" : "map");
+  }, [routeId, needsIntro, booted, scheduleFit]);
 
   const onNodeClick = useCallback(
     (_: unknown, node: Node) => {
@@ -212,7 +222,7 @@ function Board({ topics }: { topics: Topic[] }) {
         minZoom={0.3}
         maxZoom={1.6}
         fitView
-        fitViewOptions={{ padding: 0.22 }}
+        fitViewOptions={{ padding: 0.16, maxZoom: 1 }}
         proOptions={{ hideAttribution: true }}
       >
         <Background variant={BackgroundVariant.Dots} gap={22} size={1.1} color="var(--color-rule)" />
@@ -258,7 +268,7 @@ function Board({ topics }: { topics: Topic[] }) {
         total={totalCount}
         canSave={canSave}
         onBack={backToMap}
-        onFit={() => scheduleFit(routeId ? 0.18 : 0.22)}
+        onFit={() => scheduleFit(routeId ? "route" : "map")}
       />
 
       {topic && activeStep && (
