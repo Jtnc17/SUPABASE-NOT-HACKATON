@@ -18,21 +18,36 @@ raw de GitHub y expande las filas. La extensión se elimina al terminar la carga
 | S4 | Esquema del producto documentado | Claude Code | ✅ validado | `docs/ESQUEMA.md` |
 | S5 | Contenido rama 01 (7 pasos) + esqueletos 02-06 | Sonnet 5.5 (del.) | ✅ validado | 6 tópicos · 27 pasos · estructura verificada |
 | S6 | Contenido cargado en Supabase | Claude Code | ✅ validado | 6/27/7 filas; carga vía extensión `http` desde el repo |
-| S7 | Deploy público en Vercel ligado al repo | Claude Code | 🔄 en curso | Vercel Authentication desactivada; env cargadas |
-| S8 | Recorrido verificado: marcar → recargar → persiste | Claude Code | ⬜ pendiente | prueba en vivo + acceso denegado cruzado |
+| S7 | Deploy público en Vercel ligado al repo | Claude Code | ✅ validado | https://supaproyect.vercel.app responde 200 sin muro de login |
+| S8 | Lectura pública + aislamiento verificados en vivo | Claude Code | ✅ validado | `select` anon ok · `insert` anon → 42501 · `step_progress` anon → `[]` |
+| S9 | Recorrido completo con progreso persistente | Claude Code | 🔴 bloqueado | requiere Anonymous sign-ins habilitado |
 
 ## Bloqueos activos
 
 ```
-BLOQUEO 1: Auth anónima deshabilitada en el proyecto Supabase.
-INTENTO 1: POST /auth/v1/signup → 422 anonymous_provider_disabled.
-ESTADO:    la app degrada con aviso visible; no se pierde nada.
+BLOQUEO 1: Auth anónima deshabilitada en el proyecto Supabase. SIGUE ABIERTO.
+INTENTO 1: POST /auth/v1/signup → 422 anonymous_provider_disabled (local).
+INTENTO 2: mismo 422 en producción; la barra inferior muestra «sin guardar».
+ESTADO:    la guía se navega completa; solo no persiste el progreso.
+           No se ejecuta un tercer intento: es un permiso del panel, no código.
 AYUDA:     habilitar Authentication → Sign In / Providers → Anonymous sign-ins
-           en el proyecto ssgxrvflqdyisxeesobh.
+           en el proyecto ssgxrvflqdyisxeesobh. Sin cambios de código después.
 
 BLOQUEO 2: RESUELTO. Team de Vercel autorizado por el usuario.
            Proyecto prj_2wjh7Cjc8B08knH9xiUREkPyVK4h, SSO protection desactivada.
 ```
+
+## Evidencia verificada en vivo
+
+| Comprobación | Resultado |
+|---|---|
+| `GET /rest/v1/topics` como anon | 6 filas ✅ |
+| `POST /rest/v1/topics` como anon | `42501 new row violates row-level security policy` ✅ |
+| `GET /rest/v1/step_progress` sin sesión | `[]` ✅ |
+| `https://supaproyect.vercel.app` | HTTP 200, sin muro de autenticación ✅ |
+| Mapa radial en producción | 6 ramas servidas desde Postgres ✅ |
+| Ruta de la rama 01 | eje vertical, 4 hitos + 2 variantes + 1 nota ✅ |
+| `POST /auth/v1/signup` anónimo | `422 anonymous_provider_disabled` 🔴 |
 
 ## Decisiones registradas
 
