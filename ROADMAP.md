@@ -19,35 +19,29 @@ raw de GitHub y expande las filas. La extensión se elimina al terminar la carga
 | S5 | Contenido rama 01 (7 pasos) + esqueletos 02-06 | Sonnet 5.5 (del.) | ✅ validado | 6 tópicos · 27 pasos · estructura verificada |
 | S6 | Contenido cargado en Supabase | Claude Code | ✅ validado | 6/27/7 filas; carga vía extensión `http` desde el repo |
 | S7 | Deploy público en Vercel ligado al repo | Claude Code | ✅ validado | https://supaproyect.vercel.app responde 200 sin muro de login |
-| S8 | Lectura pública + aislamiento verificados en vivo | Claude Code | ✅ validado | `select` anon ok · `insert` anon → 42501 · `step_progress` anon → `[]` |
-| S9 | Recorrido completo con progreso persistente | Claude Code | 🔴 bloqueado | requiere Anonymous sign-ins habilitado |
+| S8 | Aislamiento entre usuarios | Claude Code | ✅ validado | prueba con dos sesiones anónimas reales (ver evidencia) |
+| S9 | Recorrido completo con progreso persistente | Claude Code | ✅ validado | portada → rama 01 → paso → quiz → «Lo aprendí» → recargar → sigue marcado |
 
 ## Bloqueos activos
 
-```
-BLOQUEO 1: Auth anónima deshabilitada en el proyecto Supabase. SIGUE ABIERTO.
-INTENTO 1: POST /auth/v1/signup → 422 anonymous_provider_disabled (local).
-INTENTO 2: mismo 422 en producción; la barra inferior muestra «sin guardar».
-ESTADO:    la guía se navega completa; solo no persiste el progreso.
-           No se ejecuta un tercer intento: es un permiso del panel, no código.
-AYUDA:     habilitar Authentication → Sign In / Providers → Anonymous sign-ins
-           en el proyecto ssgxrvflqdyisxeesobh. Sin cambios de código después.
+Ninguno. Resueltos: acceso al team de Vercel y *Anonymous sign-ins* en Supabase,
+ambos habilitados por el usuario.
 
-BLOQUEO 2: RESUELTO. Team de Vercel autorizado por el usuario.
-           Proyecto prj_2wjh7Cjc8B08knH9xiUREkPyVK4h, SSO protection desactivada.
-```
-
-## Evidencia verificada en vivo
+## Evidencia verificada en vivo (10-12-2026)
 
 | Comprobación | Resultado |
 |---|---|
-| `GET /rest/v1/topics` como anon | 6 filas ✅ |
-| `POST /rest/v1/topics` como anon | `42501 new row violates row-level security policy` ✅ |
-| `GET /rest/v1/step_progress` sin sesión | `[]` ✅ |
-| `https://supaproyect.vercel.app` | HTTP 200, sin muro de autenticación ✅ |
-| Mapa radial en producción | 6 ramas servidas desde Postgres ✅ |
-| Ruta de la rama 01 | eje vertical, 4 hitos + 2 variantes + 1 nota ✅ |
-| `POST /auth/v1/signup` anónimo | `422 anonymous_provider_disabled` 🔴 |
+| Catálogo leído como anónimo | 6 tópicos ✅ |
+| Usuario escribe el catálogo | `403 / 42501` rechazado ✅ |
+| Usuario A guarda su progreso y su perfil | `201` ✅ |
+| Usuario B lee progreso o perfil de A | `[]` con datos existentes de A ✅ |
+| Usuario B inserta progreso a nombre de A | `403 / 42501` rechazado ✅ |
+| Usuario B modifica o borra progreso de A | 0 filas afectadas; el dato de A sigue intacto ✅ |
+| Marcar un paso y recargar en producción | sigue marcado, contador 1/27 ✅ |
+| https://supaproyect.vercel.app | público, sin muro de autenticación ✅ |
+
+> Corrección: una versión anterior daba por probado el aislamiento con un `[]` obtenido
+> con la tabla vacía, que no demostraba nada. La prueba válida es la de arriba.
 
 ## Decisiones registradas
 
