@@ -1,0 +1,436 @@
+{
+  "topics": [
+    {
+      "id": "pedir-con-contexto",
+      "title": "Pedir con contexto",
+      "tagline": "Del \"hazme un resumen\" al encargo que sí sirve",
+      "icon": "compass",
+      "angle": 270,
+      "est_minutes": 37,
+      "status": "available",
+      "order_index": 1,
+      "steps": [
+        {
+          "id": "pedir-01",
+          "order_index": 1,
+          "kind": "milestone",
+          "title": "Pide como si delegaras a alguien nuevo",
+          "summary": "La IA no sabe nada de ti ni de tu tarea: escríbele como a un colega que llegó hoy.",
+          "minutes": 5,
+          "body_md": "## Por qué \"hazme un resumen\" sale genérico\n\nCuando le escribes a la IA \"hazme un resumen\", no sabe de qué, para quién ni para qué. No ve tu escritorio, no conoce a tu jefa, no sabe que la reunión es mañana. Así que adivina, y adivina hacia lo más genérico.\n\nPiensa en la IA como una persona muy capaz que llegó hoy a tu oficina: rápida y ordenada, pero **sin ningún contexto**. Lo que le escribes (eso que muchos llaman *prompt*, el encargo que le escribes) es todo lo que sabe.\n\n## Las tres preguntas que todo encargo responde\n\n- **¿Qué necesito?** La tarea concreta.\n- **¿Para qué?** Qué vas a hacer con el resultado.\n- **¿Sobre qué?** El tema o el material.\n\nMira la diferencia:\n\n```\nMal:\nHazme un resumen de la reunión.\n\nMejor:\nNecesito un resumen de la reunión de presupuesto de ayer\npara mandárselo a dos colegas que no fueron. Te pego mis\nnotas abajo. Quiero que quede claro qué se decidió y\nquién quedó a cargo de qué.\n```\n\nLa segunda versión no es más \"técnica\". Solo dice lo que tú ya sabías y no habías escrito.\n\n## Lo que cambia en la práctica\n\nCon la primera versión vas a recibir un párrafo vago o la IA te va a pedir el contenido. Con la segunda recibes algo que puedes reenviar casi sin tocar. La diferencia no está en la herramienta: está en los treinta segundos extra que te tomaste para escribir.",
+          "practice_md": "1. Abre tu herramienta de IA (ChatGPT, Gemini, Copilot o la que uses).\n2. Piensa en algo que tengas que hacer hoy: un correo, un resumen, una lista.\n3. Escribe el encargo como lo harías normalmente, en una línea, y envíalo.\n4. Abre un chat nuevo y escribe una versión que responda **qué necesitas, para qué y sobre qué**. Envíala.\n5. Compara las dos respuestas lado a lado.\n\n**Si lo hiciste bien:** la segunda respuesta usa detalles de tu situación y necesita menos arreglos para poder usarla.",
+          "check": {
+            "question": "¿Por qué un encargo como «hazme un resumen» suele dar un resultado genérico?",
+            "options": [
+              "Porque la IA no sabe para qué ni para quién es, y rellena con lo más común",
+              "Porque las versiones gratuitas de la IA dan respuestas de menor calidad",
+              "Porque resumir es una tarea que la IA no hace bien"
+            ],
+            "answer_index": 0,
+            "explain": "La IA solo sabe lo que le escribes. Si falta el para qué y el sobre qué, adivina y apuesta por lo más genérico."
+          }
+        },
+        {
+          "id": "pedir-02",
+          "order_index": 2,
+          "kind": "branch",
+          "title": "Dile para quién es el resultado",
+          "summary": "El mismo contenido cambia si lo lee tu jefe, un cliente o tú mañana: nombra siempre al lector.",
+          "minutes": 4,
+          "body_md": "## El lector cambia todo\n\nUn mismo correo puede ser seco o cálido, largo o de tres líneas, según quién lo lea. La IA no puede saberlo si no se lo dices. Cuando no nombras al lector, escribe para \"alguien en general\", y eso casi nunca le sirve a nadie en particular.\n\n## Qué contarle del lector\n\nNo hace falta una biografía. Basta con:\n\n- **Quién es**: tu jefa, un cliente molesto, tu profesor, tu grupo de estudio.\n- **Qué sabe ya**: si conoce el tema o parte de cero.\n- **Qué relación tienen**: formal, de confianza, tensa.\n\n```\nMal:\nEscribe un correo diciendo que el informe se atrasa.\n\nMejor:\nEscribe un correo para un cliente con el que llevamos\ndos años trabajando. Ya tuvimos un atraso este mes y\nestá molesto. Tengo que avisarle que el informe llega\nel jueves, no el lunes. Quiero ser honesto sin que\nsuene a excusa.\n```\n\n## También sirve cuando es para ti\n\nSi el resultado es para ti, dilo igual: \"es para estudiar para un examen de mañana\" o \"es para recordar qué hacer el lunes\". Un resumen para estudiar necesita definiciones y ejemplos; uno para recordar tareas necesita una lista corta con fechas.\n\n**Un detalle que hace mucha diferencia:** si el mensaje es delicado, cuéntale también lo que te preocupa (\"no quiero que suene a excusa\", \"no quiero parecer molesta\"). Esa sola frase suele mejorar el tono más que cualquier otra instrucción.",
+          "practice_md": "1. Busca un correo o mensaje que tengas pendiente y que te cueste escribir.\n2. Pídele a la IA que lo redacte, diciendo **quién lo va a leer, qué sabe ya del tema y qué relación tienen**.\n3. Agrega una frase sobre lo que te preocupa del tono.\n4. En el mismo chat escribe: \"Ahora la misma idea, pero para [otro lector distinto]\".\n5. Compara las dos versiones.\n\n**Si lo hiciste bien:** las dos versiones son claramente distintas en largo, tono y nivel de detalle, aunque digan lo mismo.",
+          "check": {
+            "question": "Necesitas un resumen de un capítulo para estudiar. ¿Qué dato mejora más el encargo?",
+            "options": [
+              "Pedirle que sea «muy completo»",
+              "Decirle que es para un examen y qué temas se evalúan",
+              "Pedirle que use un lenguaje formal"
+            ],
+            "answer_index": 1,
+            "explain": "Saber el uso cambia lo que prioriza: para un examen conviene destacar definiciones, ejemplos y lo que se evalúa. «Muy completo» no le dice qué es lo importante."
+          }
+        },
+        {
+          "id": "pedir-03",
+          "order_index": 3,
+          "kind": "milestone",
+          "title": "Pega el material, no lo describas",
+          "summary": "Si la IA no ve tus notas, tus datos o tu texto, solo puede suponer. Entrégaselos y márcalos claro.",
+          "minutes": 6,
+          "body_md": "## Describir no es lo mismo que entregar\n\nMucha gente escribe \"resume el documento que te comento\" o \"mejora mi correo\" sin pegar el documento ni el correo. La IA no tiene acceso a tus archivos ni a tu bandeja de entrada. Si no le pasas el material, trabaja sobre lo que imagina, y lo hace con total seguridad.\n\n## Cómo entregarlo bien\n\n- **Pega el texto completo** en el chat, o adjunta el archivo si tu herramienta lo permite.\n- **Márcalo** para que se note dónde empieza y dónde termina. Sirven comillas triples o simplemente \"TEXTO:\" y \"FIN DEL TEXTO\".\n- **Di qué es**: \"son mis apuntes desordenados\", \"es el borrador de mi jefe\", \"son los gastos de octubre\".\n\n```\nMal:\nMejora el correo que le mandé a la profesora para pedir\nprórroga, que quedó muy largo.\n\nMejor:\nEste es un correo que voy a mandarle a mi profesora para\npedir una prórroga. Quedó muy largo. Acórtalo a la mitad\nsin perder el motivo ni la fecha que propongo.\n\nCORREO:\n\"\"\"\nEstimada profesora, le escribo porque...\n\"\"\"\nFIN DEL CORREO\n```\n\n## Por qué marcarlo importa\n\nCuando mezclas instrucciones y material sin separarlos, la IA a veces confunde una frase de tu texto con una orden. Marcarlo le deja claro qué es \"lo que hay que trabajar\" y qué es \"lo que hay que hacer\".\n\n**Antes de pegar:** quita datos sensibles como números de documento, claves o datos de clientes. Eso lo verás a fondo en el tema de límites.",
+          "practice_md": "1. Busca un texto real tuyo: notas de una reunión, apuntes de clase o un correo a medio escribir.\n2. Borra nombres o datos que no quieras compartir.\n3. Escribe primero el encargo. Debajo pon **TEXTO:**, pega el material entre comillas triples y cierra con **FIN DEL TEXTO**.\n4. Pide una sola cosa concreta: ordenarlo, acortarlo o sacar las tareas pendientes.\n\n**Si lo hiciste bien:** la respuesta usa datos que solo estaban en tu texto (temas, fechas, cifras) y no frases generales que servirían para cualquier persona.",
+          "check": {
+            "question": "Le pides a la IA «revisa el contrato que firmé ayer» sin adjuntar nada. ¿Qué es lo más probable?",
+            "options": [
+              "Que te pida el contrato o invente comentarios generales sobre contratos",
+              "Que encuentre el contrato en tu computadora por su cuenta",
+              "Que se niegue a ayudarte porque es un tema legal"
+            ],
+            "answer_index": 0,
+            "explain": "La IA no ve tus archivos si no se los entregas. Sin material, o te lo pide o rellena con generalidades que parecen específicas."
+          }
+        },
+        {
+          "id": "pedir-04",
+          "order_index": 4,
+          "kind": "branch",
+          "title": "Documentos largos: dile dónde mirar",
+          "summary": "Con un PDF de 40 páginas, «resúmelo» pierde lo importante. Di qué buscar y pide la página.",
+          "minutes": 5,
+          "body_md": "## El problema de los documentos largos\n\nCuando le das un PDF de 40 páginas y le pides \"resúmelo\", la IA decide sola qué es importante. Suele quedarse con lo que aparece al principio y en los títulos, y puede pasar por alto una cifra o un plazo escondido en la página 31. Además, con textos muy largos algunas herramientas leen solo una parte sin avisarte.\n\n## Dale un mapa de lo que buscas\n\nEn vez de pedir \"todo\", dile qué te importa:\n\n- **Qué buscar**: plazos, montos, obligaciones, cambios respecto al año anterior.\n- **Dónde está**, si lo sabes: \"la sección 4\", \"el anexo de tarifas\".\n- **Que indique la página** de cada dato, para que puedas comprobarlo.\n\n```\nMal:\nResume este PDF.\n\nMejor:\nTe adjunto el reglamento de becas (40 páginas). Soy\nestudiante y quiero postular. Sácame en una lista:\n1. Requisitos para postular\n2. Fechas y plazos\n3. Motivos por los que se pierde la beca\nIndica la página de cada punto. Si algo no aparece,\nescribe \"no lo encontré\" en vez de suponerlo.\n```\n\n## Por qué pedir la página\n\nNo es desconfianza, es practicidad: si te dice \"página 12\", abres la página 12 y en diez segundos lo confirmas. Si no te da la página, no tienes forma de saber si el dato está en el documento o si lo completó de memoria.\n\n**La última línea del ejemplo es clave:** darle permiso para decir \"no lo encontré\" reduce las respuestas inventadas.",
+          "practice_md": "1. Toma un documento largo que tengas pendiente: un reglamento, un contrato, un informe o un PDF de clases.\n2. Adjúntalo o pega la parte que te importa.\n3. Pide **tres cosas concretas** que necesitas saber, en una lista numerada.\n4. Exige la página o sección de cada punto y escribe: \"si no aparece, di que no lo encontraste\".\n5. Elige uno de los datos y búscalo tú en el documento.\n\n**Si lo hiciste bien:** cada punto trae su página y, al abrirla, el dato está ahí tal como te lo dijo.",
+          "check": {
+            "question": "¿Para qué sirve pedirle a la IA que indique la página de cada dato que saca de un documento?",
+            "options": [
+              "Para que el resumen se vea más profesional",
+              "Para que la IA lea el documento más rápido",
+              "Para comprobar en segundos que el dato está realmente en el documento"
+            ],
+            "answer_index": 2,
+            "explain": "La página te permite verificar rápido. Sin ella no sabes si el dato salió del documento o si la IA lo completó por su cuenta."
+          }
+        },
+        {
+          "id": "pedir-05",
+          "order_index": 5,
+          "kind": "milestone",
+          "title": "Dile qué forma debe tener la respuesta",
+          "summary": "Lista, tabla, tres líneas o un correo listo: si pides la forma, no tienes que rearmar nada.",
+          "minutes": 5,
+          "body_md": "## La forma también es parte del encargo\n\nPuedes tener un encargo con buen contexto y buen material y aun así recibir cinco párrafos cuando necesitabas tres puntos. La IA tiende a responder largo y con introducciones. Si no le dices la forma, te toca rearmar el resultado a mano.\n\n## Qué especificar\n\n- **Formato**: lista, tabla pequeña, correo, mensaje de WhatsApp, pasos numerados.\n- **Largo**: \"máximo 5 líneas\", \"una página\", \"3 puntos\".\n- **Tono**: formal, cercano, directo, sin palabras técnicas.\n- **Lo que no quieres**: \"sin introducción\", \"sin repetir lo que te dije\", \"sin emojis\".\n\n```\nMal:\nSaca las tareas de esta minuta.\n\nMejor:\nSaca las tareas de esta minuta. Para cada una escribe\nuna línea con: qué hay que hacer, quién es responsable\ny para cuándo. Si no hay fecha, pon \"sin fecha\".\nNada de introducción ni conclusión, solo la lista.\n```\n\n## Un truco que funciona: muestra un ejemplo\n\nSi ya tienes un formato que usas, pégalo como modelo. \"Hazlo igual que este ejemplo\" funciona mejor que cualquier descripción:\n\n```\nUsa este formato:\n- Revisar cotización | Ana | viernes 15\n```\n\nCon un ejemplo, la IA copia el orden, el largo y hasta los separadores.\n\n## Cuándo no hace falta\n\nPara una pregunta rápida no necesitas especificar todo. La forma importa cuando vas a **usar el resultado directamente**: pegarlo en un correo, en una planilla o en tus apuntes.",
+          "practice_md": "1. Elige una minuta, una conversación de un grupo de trabajo o tus notas de una reunión.\n2. Pégala y pídele a la IA que saque las tareas pendientes.\n3. Indica la forma exacta: una línea por tarea con **qué, quién y para cuándo**, separados por una barra.\n4. Agrega \"sin introducción ni conclusión\".\n5. Copia el resultado y pégalo en tu agenda, planilla o correo.\n\n**Si lo hiciste bien:** pudiste pegar la lista sin borrar frases de relleno ni reordenar nada.",
+          "check": {
+            "question": "Recibes una respuesta correcta, pero en cinco párrafos, y la necesitabas para un mensaje corto. ¿Qué conviene hacer?",
+            "options": [
+              "Hacer la misma pregunta otra vez en un chat nuevo",
+              "Pedir en el mismo chat: «Déjalo en 3 líneas, tono cercano, sin introducción»",
+              "Aceptarlo y recortarlo tú a mano"
+            ],
+            "answer_index": 1,
+            "explain": "El contenido ya estaba bien; faltaba la forma. Decir el largo, el tono y lo que sobra arregla el resultado en un solo paso."
+          }
+        },
+        {
+          "id": "pedir-06",
+          "order_index": 6,
+          "kind": "note",
+          "title": "Lo que no le dices, lo rellena",
+          "summary": "Si falta un dato, la IA no se detiene: lo supone. Aprende a notarlo y a pedirle que pregunte antes.",
+          "minutes": 4,
+          "body_md": "## El error más común\n\nLa IA casi nunca dice \"me falta información\". Cuando a tu encargo le falta un dato, **lo supone** y sigue adelante con total naturalidad. Si le pides un correo para cambiar una reunión y no dices la nueva fecha, puede inventar \"el martes a las 10\". Si pides un presupuesto de viaje sin decir la ciudad, elige una.\n\nEl problema no es que suponga: es que el resultado se ve igual de seguro con datos reales que con datos inventados.\n\n## Cómo detectarlo\n\nRevisa la respuesta buscando:\n\n- **Fechas, montos, nombres o cifras** que tú no le diste.\n- Frases como \"asumiendo que...\", \"por lo general...\", \"normalmente...\".\n- Detalles que suenan razonables pero no son de tu caso.\n\n## La solución: que pregunte antes de hacer\n\nPara tareas importantes, pídele que te entreviste primero:\n\n```\nMal:\nEscribe un correo para pedir un aumento de sueldo.\n\nMejor:\nQuiero escribir un correo para pedir un aumento de sueldo.\nAntes de redactarlo, hazme las preguntas que necesites\npara que sea sobre mi caso y no uno genérico. Hazlas\nde a una y espera mi respuesta.\n```\n\nVas a ver que pregunta cosas que no habías pensado incluir: cuánto tiempo llevas, qué lograste, cuánto pides. Esas respuestas son justamente el contexto que le faltaba.\n\n**Regla práctica:** si el resultado lo vas a enviar a otra persona, revisa cada dato concreto. Si no salió de ti ni de tu material, bórralo o confírmalo.",
+          "practice_md": "1. Elige una tarea con varios detalles: un correo delicado, una carta de presentación o un plan de estudio para un examen.\n2. Escribe el encargo y agrega al final: \"Antes de empezar, hazme las preguntas que necesites, de a una\".\n3. Responde cada pregunta con datos reales.\n4. Cuando termine, lee el resultado y marca cualquier dato que tú no le hayas dado.\n\n**Si lo hiciste bien:** te hizo entre 3 y 6 preguntas útiles y el resultado final no contiene datos que no salieron de ti.",
+          "check": {
+            "question": "Pediste un correo para mover una reunión y la respuesta propone «el jueves a las 15:00», pero tú nunca diste esa hora. ¿Qué pasó?",
+            "options": [
+              "La IA conoce el horario habitual de las oficinas y eligió el mejor",
+              "La IA rellenó un dato que faltaba con una suposición",
+              "La IA entendió por el contexto que esa hora te acomodaba"
+            ],
+            "answer_index": 1,
+            "explain": "Cuando falta un dato, la IA lo supone sin avisar. Todo dato concreto que no salió de ti hay que confirmarlo o borrarlo antes de enviar."
+          }
+        },
+        {
+          "id": "pedir-07",
+          "order_index": 7,
+          "kind": "milestone",
+          "title": "Arma tu encargo completo en 5 piezas",
+          "summary": "Junta todo en una plantilla simple y úsala hoy con una tarea real de tu trabajo o tu estudio.",
+          "minutes": 8,
+          "body_md": "## Las cinco piezas\n\nTodo lo que viste se resume en cinco piezas. Para una pregunta rápida no necesitas todas, pero para una tarea que importa, revisa que estén:\n\n1. **Quién soy y en qué estoy**: tu situación en una o dos líneas.\n2. **Qué necesito y para qué**: la tarea y el uso que le darás.\n3. **Para quién es**: el lector y qué sabe.\n4. **El material**: pegado o adjunto, bien marcado.\n5. **La forma**: formato, largo, tono, y qué hacer si falta un dato.\n\n## Así se ve completo\n\n```\nMal:\nAyúdame con la planilla de gastos.\n\nMejor:\nLlevo los gastos de mi casa en una planilla. Abajo te\npego las columnas fecha, categoría y monto de octubre.\nQuiero entender en qué se nos va el dinero para\nconversarlo con mi pareja el fin de semana.\nDame:\n- Total por categoría, de mayor a menor\n- Las 3 categorías donde podríamos recortar y por qué\nMáximo media página, lenguaje simple.\nSi algún dato es raro o falta, pregúntame en vez de suponer.\n\nDATOS:\n\"\"\"\n(pega aquí las filas)\n\"\"\"\n```\n\nUn aviso honesto: la IA a veces suma mal. Compara los totales con tu planilla antes de usarlos.\n\n## Si no sale bien a la primera\n\nEs normal. No empieces de cero: **corrige en el mismo chat** y di exactamente qué cambiar. \"Más corto\", \"quita la segunda parte\", \"el tono es muy formal, es para un colega\". Una corrección precisa rinde más que reescribir todo.\n\n## Guárdalo\n\nCuando un encargo te dé un buen resultado, cópialo en una nota. La próxima vez solo cambias el material.",
+          "practice_md": "1. Elige **una tarea real que tengas pendiente esta semana**: un informe, un correo difícil, un resumen para estudiar u ordenar tus gastos.\n2. Escribe el encargo con las cinco piezas, cada una en su propia línea o bloque.\n3. Envíalo y lee el resultado completo.\n4. Haz una sola corrección precisa en el mismo chat.\n5. Guarda el encargo final en una nota con el nombre de la tarea.\n\n**Si lo hiciste bien:** el resultado se puede usar casi sin cambios y te queda un encargo guardado para repetirlo la próxima vez.",
+          "check": {
+            "question": "¿Qué pieza le falta a este encargo? «Resume estos apuntes de historia (pegados abajo) en una lista de máximo 10 puntos.»",
+            "options": [
+              "El material",
+              "Para qué y para quién es el resumen",
+              "La forma del resultado"
+            ],
+            "answer_index": 1,
+            "explain": "Tiene material y forma, pero no dice el uso: no es lo mismo un resumen para un examen de mañana que uno para explicarle el tema a un compañero."
+          }
+        }
+      ]
+    },
+    {
+      "id": "verificar-respuestas",
+      "title": "Verificar lo que responde",
+      "tagline": "Detectar cuándo la IA está inventando",
+      "icon": "shield",
+      "angle": 330,
+      "est_minutes": 21,
+      "status": "soon",
+      "order_index": 2,
+      "steps": [
+        {
+          "id": "verificar-01",
+          "order_index": 1,
+          "kind": "milestone",
+          "title": "Por qué inventa con tanta seguridad",
+          "summary": "Entiende por qué la IA responde con aplomo aunque no sepa, y en qué temas pasa más.",
+          "minutes": 5,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "verificar-02",
+          "order_index": 2,
+          "kind": "milestone",
+          "title": "Señales de que está inventando",
+          "summary": "Cifras exactas sin fuente, citas y nombres que no encuentras: las pistas que delatan un error.",
+          "minutes": 5,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "verificar-03",
+          "order_index": 3,
+          "kind": "milestone",
+          "title": "Pídele que muestre de dónde lo saca",
+          "summary": "Haz que separe lo que sabe, lo que supone y lo que no sabe, y que cite su fuente.",
+          "minutes": 6,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "verificar-04",
+          "order_index": 4,
+          "kind": "milestone",
+          "title": "Comprueba en dos minutos",
+          "summary": "Una revisión rápida y concreta antes de usar una respuesta en algo que importa.",
+          "minutes": 5,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "id": "planillas-y-datos",
+      "title": "Planillas y datos",
+      "tagline": "Excel y CSV: del dato suelto al análisis guiado",
+      "icon": "grid",
+      "angle": 30,
+      "est_minutes": 25,
+      "status": "soon",
+      "order_index": 3,
+      "steps": [
+        {
+          "id": "planillas-01",
+          "order_index": 1,
+          "kind": "milestone",
+          "title": "Pasa tus datos sin desordenarlos",
+          "summary": "Cómo copiar una planilla o subir un CSV para que la IA lea bien las columnas y filas.",
+          "minutes": 6,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "planillas-02",
+          "order_index": 2,
+          "kind": "milestone",
+          "title": "Fórmulas que entiendes antes de usar",
+          "summary": "Pide la fórmula, su explicación paso a paso y cómo probarla con una sola fila.",
+          "minutes": 6,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "planillas-03",
+          "order_index": 3,
+          "kind": "milestone",
+          "title": "Preguntas que sacan respuestas útiles",
+          "summary": "Totales por categoría, meses que se disparan, duplicados: qué preguntarle a tus datos.",
+          "minutes": 7,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "planillas-04",
+          "order_index": 4,
+          "kind": "milestone",
+          "title": "Cuadra sus números con los tuyos",
+          "summary": "La IA se equivoca sumando. Cómo revisar sus cifras contra tu planilla antes de creerle.",
+          "minutes": 6,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "id": "tus-documentos",
+      "title": "Tus propios documentos",
+      "tagline": "Que trabaje con tus archivos, no con internet",
+      "icon": "file",
+      "angle": 90,
+      "est_minutes": 23,
+      "status": "soon",
+      "order_index": 4,
+      "steps": [
+        {
+          "id": "docs-01",
+          "order_index": 1,
+          "kind": "milestone",
+          "title": "Sube el archivo en vez de preguntar",
+          "summary": "La diferencia entre que responda de memoria y que trabaje sobre tu PDF o documento.",
+          "minutes": 5,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "docs-02",
+          "order_index": 2,
+          "kind": "milestone",
+          "title": "Resúmenes que no se saltan lo clave",
+          "summary": "Cómo pedir el resumen de un documento largo sin perder cifras, plazos ni obligaciones.",
+          "minutes": 6,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "docs-03",
+          "order_index": 3,
+          "kind": "milestone",
+          "title": "Úsalo como buscador de tu documento",
+          "summary": "Pregunta dónde dice algo, en qué página está y qué cambió entre dos versiones.",
+          "minutes": 6,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "docs-04",
+          "order_index": 4,
+          "kind": "milestone",
+          "title": "Cruza varios documentos a la vez",
+          "summary": "Compara un contrato con su anexo, o tus apuntes con la pauta del curso.",
+          "minutes": 6,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "id": "rutinas-repetidas",
+      "title": "Rutinas que repites",
+      "tagline": "Convertir lo semanal en un encargo reutilizable",
+      "icon": "repeat",
+      "angle": 150,
+      "est_minutes": 20,
+      "status": "soon",
+      "order_index": 5,
+      "steps": [
+        {
+          "id": "rutinas-01",
+          "order_index": 1,
+          "kind": "milestone",
+          "title": "Detecta qué tareas se repiten",
+          "summary": "Haz la lista de lo que haces cada semana y elige qué vale la pena pasarle a la IA.",
+          "minutes": 4,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "rutinas-02",
+          "order_index": 2,
+          "kind": "milestone",
+          "title": "Escribe el encargo una sola vez",
+          "summary": "Convierte una conversación que salió bien en una plantilla con espacios para rellenar.",
+          "minutes": 6,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "rutinas-03",
+          "order_index": 3,
+          "kind": "milestone",
+          "title": "Ten tus encargos siempre a mano",
+          "summary": "Una nota, un documento o las instrucciones fijas de tu herramienta: dónde guardarlos.",
+          "minutes": 5,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "rutinas-04",
+          "order_index": 4,
+          "kind": "milestone",
+          "title": "Mejora la plantilla con cada uso",
+          "summary": "Ajusta el encargo cuando falla, para que cada semana el resultado salga mejor.",
+          "minutes": 5,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        }
+      ]
+    },
+    {
+      "id": "limites-y-cuidado",
+      "title": "Límites y cuidado",
+      "tagline": "Qué no entregar, qué no delegar y por qué",
+      "icon": "alert",
+      "angle": 210,
+      "est_minutes": 21,
+      "status": "soon",
+      "order_index": 6,
+      "steps": [
+        {
+          "id": "limites-01",
+          "order_index": 1,
+          "kind": "milestone",
+          "title": "Qué datos no pegar en un chat",
+          "summary": "Claves, datos de clientes, salud o documentos de identidad: qué no compartir y cómo anonimizar.",
+          "minutes": 6,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "limites-02",
+          "order_index": 2,
+          "kind": "milestone",
+          "title": "Qué delegar y qué no",
+          "summary": "Borradores y orden de ideas, sí. Decisiones médicas, legales o de dinero, nunca sin una persona.",
+          "minutes": 5,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "limites-03",
+          "order_index": 3,
+          "kind": "milestone",
+          "title": "Si lo firmas tú, lo respondes tú",
+          "summary": "Cómo revisar lo que escribió la IA antes de enviarlo con tu nombre.",
+          "minutes": 5,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        },
+        {
+          "id": "limites-04",
+          "order_index": 4,
+          "kind": "milestone",
+          "title": "Usarla sin dejar de pensar",
+          "summary": "Cómo apoyarte en la IA para estudiar y trabajar sin perder tu propio criterio.",
+          "minutes": 5,
+          "body_md": "",
+          "practice_md": null,
+          "check": null
+        }
+      ]
+    }
+  ]
+}

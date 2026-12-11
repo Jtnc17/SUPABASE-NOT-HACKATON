@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* =========================================================
+   Cuaderno técnico — sistema visual
+   Lienzo de papel, tinta oscura, énfasis amarillo marcador.
+   Nada de gradientes, vidrio ni sombras difusas.
+   ========================================================= */
+@theme {
+  --color-paper:      #FBFAF7;
+  --color-canvas:     #F4F3EE;
+  --color-card:       #FFFFFF;
+  --color-cream:      #FAF6E9;
+  --color-cream-deep: #F2EBD4;
+
+  --color-ink:        #1B1A17;
+  --color-ink-soft:   #4A4741;
+  --color-ink-faint:  #8C8780;
+  --color-rule:       #DAD6CA;
+
+  --color-mark:       #F6D445;
+  --color-mark-deep:  #E0B81D;
+  --color-clay:       #A8562B;
+  --color-moss:       #3F6B4A;
+
+  --font-display: var(--font-instrument), Georgia, serif;
+  --font-sans:    var(--font-worksans), system-ui, sans-serif;
+  --font-mono:    var(--font-mono), ui-monospace, monospace;
+
+  --radius-node: 7px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html, body {
+  height: 100%;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* Sombra impresa: desplazada y dura, no difusa. */
+.shadow-print     { box-shadow: 3px 3px 0 0 var(--color-ink); }
+.shadow-print-sm  { box-shadow: 2px 2px 0 0 var(--color-ink); }
+.shadow-print-lift{ box-shadow: 5px 5px 0 0 var(--color-ink); }
+
+/* Foco visible y consistente en todo el lienzo. */
+:where(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---------- React Flow: que el lienzo se vea como papel ---------- */
+.react-flow { background: var(--color-canvas); }
+.react-flow__attribution { display: none; }
+.react-flow__node { font-family: var(--font-sans); cursor: pointer; }
+.react-flow__handle { opacity: 0; pointer-events: none; width: 1px; height: 1px; min-width: 0; min-height: 0; border: 0; }
+.react-flow__edge-path { stroke: var(--color-ink); }
+.react-flow__node:focus-visible { outline: none; }
+.react-flow__controls-button {
+  background: var(--color-card);
+  border-bottom: 1.5px solid var(--color-ink);
+  color: var(--color-ink);
+  width: 30px; height: 30px;
+}
+.react-flow__controls { box-shadow: 2px 2px 0 0 var(--color-ink); border: 1.5px solid var(--color-ink); border-radius: 6px; overflow: hidden; }
+
+/* ---------- Tipografía de lección ---------- */
+.prose-lesson { font-size: 0.975rem; line-height: 1.68; color: var(--color-ink-soft); }
+.prose-lesson > * + * { margin-top: 0.85rem; }
+.prose-lesson h2 {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin-top: 1.5rem;
+  letter-spacing: -0.01em;
+}
+.prose-lesson strong { color: var(--color-ink); font-weight: 600; }
+.prose-lesson ul { padding-left: 0; list-style: none; }
+.prose-lesson li { position: relative; padding-left: 1.15rem; margin-top: 0.4rem; }
+.prose-lesson li::before {
+  content: ""; position: absolute; left: 0; top: 0.62em;
+  width: 6px; height: 6px; background: var(--color-mark);
+  border: 1px solid var(--color-ink);
+}
+.prose-lesson code:not(pre code) {
+  font-family: var(--font-mono); font-size: 0.86em;
+  background: var(--color-cream); border: 1px solid var(--color-rule);
+  padding: 0.08em 0.3em; border-radius: 3px; color: var(--color-ink);
+}
+.prose-lesson pre {
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6;
+  background: var(--color-paper); border: 1.5px solid var(--color-ink);
+  border-radius: 6px; padding: 0.8rem 0.9rem; overflow-x: auto;
+  color: var(--color-ink); white-space: pre-wrap; word-break: break-word;
+}
+
+/* ---------- Animación de entrada, una sola vez, escalonada ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes slide-in-right { from { transform: translateX(100%); } to { transform: none; } }
+.slide-in-right { animation: slide-in-right 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .slide-in-right { animation: none; }
+  * { transition-duration: 1ms !important; }
+}
