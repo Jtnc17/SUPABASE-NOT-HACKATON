@@ -20,7 +20,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mapa de uso de IA — de responder preguntas a aplicarla",
+  title: "Redemocrate the AI — de responder preguntas a aplicarlas",
   description:
     "Guía interactiva para quien ya usa IA todos los días pero se quedó en el chat básico. Eliges un tema, sigues la ruta y lo aplicas en tu trabajo, estudio o vida.",
 };

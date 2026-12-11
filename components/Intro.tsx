@@ -35,6 +35,12 @@ export function Intro({
       />
       <div className="relative mx-auto flex min-h-full w-full max-w-[940px] flex-col justify-center px-5 py-14 sm:px-8">
         <header className="rise max-w-[640px]">
+          <p className="mb-7 inline-flex items-center gap-2.5 rounded-[6px] border-2 border-ink bg-paper px-3.5 py-2 shadow-print-sm">
+            <span className="size-[9px] border border-ink bg-mark" />
+            <span className="font-display text-[17px] leading-none tracking-[-0.01em] text-ink">
+              Redemocrate the AI
+            </span>
+          </p>
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/55">
             Guía abierta · nivel 1 → nivel 3
           </p>

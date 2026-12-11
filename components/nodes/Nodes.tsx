@@ -25,7 +25,7 @@ export function HubNode({ data }: { data: HubData }) {
       <H />
       <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-ink/60">Punto de partida</p>
       <h2 className="mt-1 font-display text-[26px] leading-[1.08] tracking-[-0.015em] text-ink">
-        Tu mapa de uso de IA
+        Redemocrate the AI
       </h2>
       <p className="mt-1.5 text-[12.5px] leading-snug text-ink/75">
         {data.goal

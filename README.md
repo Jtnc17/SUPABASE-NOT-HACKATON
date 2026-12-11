@@ -1,4 +1,4 @@
-# Mapa de uso de IA
+# Redemocrate the AI
 
 Guía interactiva para personas que **ya usan IA todos los días pero se quedaron en el chat
 básico**. Eliges un tema en un mapa radial sobre lienzo infinito, sigues una ruta corta de

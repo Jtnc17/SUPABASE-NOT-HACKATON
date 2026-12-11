@@ -240,7 +240,7 @@ function Board({ topics }: { topics: Topic[] }) {
                   Nivel 1 → nivel 3
                 </p>
                 <h1 className="mt-1 font-display text-[21px] leading-[1.12] tracking-[-0.015em] text-ink">
-                  Mapa de uso de IA
+                  Redemocrate the AI
                 </h1>
                 <p className="mt-1 text-[12px] leading-snug text-ink-soft">
                   Seis ramas. Elige una y sigue su ruta paso a paso.
