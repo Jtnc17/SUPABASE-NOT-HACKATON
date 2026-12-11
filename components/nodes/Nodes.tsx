@@ -122,7 +122,7 @@ export function StepNode({ data }: { data: StepData }) {
     return (
       <div
         className={`w-[252px] rounded-[7px] border-[1.5px] bg-paper px-3.5 py-3 ${
-          data.active ? "border-ink shadow-print-sm ring-2 ring-mark" : "border-rule"
+          data.active ? "border-ink shadow-print-sm outline-4 outline-offset-2 outline-mark" : "border-rule"
         } ${data.dim ? "opacity-65" : ""}`}
       >
         <H />
@@ -145,7 +145,7 @@ export function StepNode({ data }: { data: StepData }) {
           : milestone
             ? "border-ink bg-card"
             : "border-ink/55 bg-cream",
-        data.active ? "shadow-print-lift ring-4 ring-mark" : "shadow-print-sm",
+        data.active ? "shadow-print-lift outline-4 outline-offset-2 outline-mark" : "shadow-print-sm",
         data.dim || (data.locked && !data.active) ? "opacity-65" : "",
       ].join(" ")}
     >
